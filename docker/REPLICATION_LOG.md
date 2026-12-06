@@ -4,23 +4,23 @@ year: 2023
 repo: ctu-mrs__CTopPRM
 url: https://github.com/ctu-mrs/CTopPRM
 commit: 9c958a4
-paper: CTopPRM: Clustering Topological PRM for Planning Multiple Distinct Paths in 3D Environments
+paper: "CTopPRM: Clustering Topological PRM for Planning Multiple Distinct Paths in 3D Environments"
 languages: C++, Python
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/check_paths.py
 base_image: ubuntu:22.04
-gpu_required: no
+gpu_required: "no"
 data: bundled (meshes in blender/; ESDF .npy maps generated from them at build time, ~116 MB)
 demo: CTopPRM on 5 bundled scenarios (small_poles x3, poles, 1-2-1) on 3 ESDF maps; every returned path checked for start/goal endpoints and ESDF clearance > 0
 run_command: docker build --progress=plain -t osrr/ctu-mrs__ctopprm:demo . && docker run --rm --name osrr_ctopprm osrr/ctu-mrs__ctopprm:demo
 result: partial
-result_detail: 5/5 configs PASS: small_poles 18 paths, small_poles1 1, small_poles2 4, poles 9, 1-2-1 2; all 34 paths collision-free (min clearance 0.18-0.51 m), clustering time 8-770 ms
+result_detail: "5/5 configs PASS: small_poles 18 paths, small_poles1 1, small_poles2 4, poles 9, 1-2-1 2; all 34 paths collision-free (min clearance 0.18-0.51 m), clustering time 8-770 ms"
 fixes: tclap submodule git:// URL dead -> https clone at pinned commit; flann gitman ssh URL -> GitHub tarball at pinned commit (anonymous GitHub git clones also intermittently refused on host); skipped unused agilicious dependency; dropped -march=native/ccache; pyglet<2 + libglu1-mesa for headless mesh_to_sdf/pyrender import; in-image patch so CTOPPRM_CONFIG overrides the hardcoded config in main.cpp
 image_size: 1.87 GB
 build_minutes: 9
 work_minutes: 30
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
