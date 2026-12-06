@@ -89,7 +89,8 @@ Clustering times (tens to hundreds of ms) are in the range the paper reports for
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/RAL/2023/repos/ctu-mrs__CTopPRM
+git clone --recurse-submodules -b osrr-replication https://github.com/OpenSourceRoboticsRepos/ctu-mrs__CTopPRM.git
+cd ctu-mrs__CTopPRM
 docker build --progress=plain -t osrr/ctu-mrs__ctopprm:demo .
 docker run --rm --name osrr_ctopprm osrr/ctu-mrs__ctopprm:demo
 docker run --rm --name osrr_ctopprm -e DEMO_CONFIGS="small_poles 1-2-1" osrr/ctu-mrs__ctopprm:demo
